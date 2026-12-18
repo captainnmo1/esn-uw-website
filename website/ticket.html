@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your ticket · ESN UW Warsaw</title>
+<link rel="icon" href="img/esn-star.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#E9EAF1;font-family:Lato,Arial,sans-serif;color:#1D1D2B;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:430px;margin:0 auto;padding:22px 16px 40px}
+  .msg{background:#FDFDFE;border-radius:16px;padding:28px 22px;text-align:center;box-shadow:0 6px 20px rgba(20,22,63,.12)}
+  .msg h1{font-family:Oswald,Arial,sans-serif;color:#2E3192;margin:6px 0 8px;font-size:28px}
+  .msg p{margin:0;color:#4A4D63;line-height:1.5}
+  .spin{width:34px;height:34px;border-radius:50%;border:4px solid #D9DBF2;border-top-color:#D03883;margin:4px auto 10px;animation:sp 0.8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  /* the ticket */
+  .ticket{filter:drop-shadow(0 6px 12px rgba(20,22,63,.25))}
+  .main{position:relative;background:#1B1E6B;color:#fff;border-radius:15px 15px 0 0;padding:26px 26px 22px;overflow:hidden;
+    -webkit-mask:radial-gradient(circle 16px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle 16px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+  .pat{position:absolute;inset:0;opacity:.07;background-image:url(img/esn-star.png);background-size:56px;background-repeat:space}
+  .band{position:absolute;left:0;right:0;top:0;height:6px;display:flex}.band i{flex:1}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+  .logo{width:102px;display:block}
+  .adm{border:1.3px solid rgba(255,255,255,.55);border-radius:5px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:2px;text-align:center;line-height:1.3}
+  .kick{position:relative;margin-top:26px;font-size:10px;font-weight:900;letter-spacing:2.6px;color:#F7A8CD;text-transform:uppercase}
+  h2{position:relative;font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:38px;line-height:.98;margin:6px 0 0;text-transform:uppercase;word-wrap:break-word}
+  .info{position:relative;margin-top:22px;display:grid;grid-template-columns:1.25fr 1fr;border-top:1px solid rgba(255,255,255,.25)}
+  .info>div{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.25);min-width:0}
+  .info>.l{padding-right:11px;border-right:1px solid rgba(255,255,255,.25)}
+  .info>.r{padding-left:13px}
+  .info .wide{grid-column:1/3}
+  .lab{font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;color:#9EA3DA}
+  .val{font-size:15px;font-weight:700;margin-top:3px;line-height:1.25;word-wrap:break-word}
+  .val.big{font-family:Oswald,Arial,sans-serif;font-size:21px}
+  .perf{height:0;position:relative}
+  .perf:before{content:"";position:absolute;left:22px;right:22px;top:-1px;border-top:2px dashed #C3C6DA;z-index:2}
+  .stub{position:relative;background:#FDFDFE;border-radius:0 0 15px 15px;padding:22px 26px 20px;text-align:center;
+    -webkit-mask:radial-gradient(circle 16px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle 16px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
+  .stub .top{display:flex;justify-content:space-between;font-size:9px;font-weight:900;letter-spacing:1.8px;color:#8A8DA6;text-transform:uppercase}
+  .qr{width:180px;height:180px;margin:14px auto 0}
+  .qr svg{width:100%;height:100%;display:block}
+  .serial{font-family:Oswald,Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:3px;color:#14163F;margin-top:10px}
+  .holder{font-size:12px;color:#4A4D63;margin-top:2px}
+  .note{margin-top:16px;border-top:1px solid #E1E3EE;padding-top:10px;font-size:10px;line-height:1.5;color:#6B6E85}
+  .stripe{display:flex;width:84px;height:5px;border-radius:4px;overflow:hidden;margin:10px auto 0}.stripe i{flex:1}
+  .flag{margin:0 0 14px;border-radius:12px;padding:12px 16px;font-weight:900;text-align:center}
+  .flag.bad{background:#FBE3E8;color:#8E1F57}
+  .flag.ok{background:#E4F2D8;color:#3D6B18}
+  .flag.warn{background:#FCEEDF;color:#9A4A12}
+  .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .btn{appearance:none;border:0;border-radius:24px;padding:12px 20px;font:900 14px Lato,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.pink{background:#D03883;color:#fff}.btn.line{background:#FDFDFE;color:#2E3192;box-shadow:inset 0 0 0 2px #2E3192}
+  .btn.green{background:#3D6B18;color:#fff;width:100%;font-size:16px;padding:14px}
+  .staff{margin-top:18px;background:#FDFDFE;border-radius:14px;padding:14px}
+  .staff p{margin:0 0 10px;font-size:13px;color:#4A4D63;text-align:center}
+  @page{size:105mm 220mm;margin:0}
+  @media print{
+    body{background:#fff}.wrap{padding:6mm;max-width:none}
+    .acts,.staff,.noprint{display:none!important}.ticket{filter:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="out"><div class="msg"><div class="spin"></div><p>Loading your ticket…</p></div></div>
+  <div class="acts noprint" id="acts" style="display:none">
+    <button class="btn pink" id="pdfBtn" type="button">Save as PDF</button>
+    <a class="btn line" id="gcal" href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
+    <button class="btn line" id="ics" type="button">📅 Apple / Outlook calendar</button>
+    <a class="btn line" href="./">ESN UW website</a>
+  </div>
+  <div class="staff noprint" id="staff" style="display:none">
+    <p id="staffWho">Staff: check this person in</p>
+    <button class="btn green" id="ciBtn">✓ Check in</button>
+  </div>
+</div>
+<script src="qrcode.js"></script>
+<script>
+const SCRIPT_LINK = "PASTE-YOUR-WEB-APP-URL-HERE";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const token = decodeURIComponent(location.hash.slice(1)).trim();
+function fail(title, text){
+  $("#out").innerHTML = `<div class="msg"><img src="img/esn-star.png" alt="" width="44" height="44"><h1>${esc(title)}</h1><p>${esc(text)}</p></div>`;
+  $("#acts").style.display = "flex"; document.querySelector("#acts .pink").style.display = "none"; $("#gcal").style.display = $("#ics").style.display = "none";
+}
+function niceDate(d){
+  const t = Date.parse(String(d) + "T12:00:00Z"); if(isNaN(t)) return d;
+  const x = new Date(t), days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  return days[x.getUTCDay()] + " " + String(x.getUTCDate()).padStart(2,"0") + "." + String(x.getUTCMonth()+1).padStart(2,"0") + "." + x.getUTCFullYear();
+}
+function qrSvg(text){
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  return q.createSvgTag({cellSize: 4, margin: 0, scalable: true, alt: "Ticket QR code"}).replace(/fill="black"/g, 'fill="#14163F"');
+}
+/* add to calendar: Google Calendar link, and an .ics file for Apple Calendar / Outlook */
+function calParts(t){
+  const d = String(t.date || "").replace(/-/g, ""), m = String(t.time || "").match(/(\d{1,2})[:.](\d{2})/);
+  if(!/^\d{8}$/.test(d)) return null;
+  if(!m){ const n = new Date(t.date + "T12:00:00"); n.setDate(n.getDate() + 1); const e = n.toISOString().slice(0, 10).replace(/-/g, ""); return {allDay: true, start: d, end: e}; }
+  const h = +m[1], end = Math.min(23, h + 3), em = h + 3 > 23 ? "59" : m[2];
+  return {start: d + "T" + String(h).padStart(2, "0") + m[2] + "00", end: d + "T" + String(end).padStart(2, "0") + em + "00"};
+}
+function calendarButtons(t){
+  const c = calParts(t); if(!c){ $("#gcal").style.display = $("#ics").style.display = "none"; return; }
+  const title = t.event + " · ESN UW", info = "Your ticket: " + location.href;
+  $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) + "&dates=" + c.start + "/" + c.end +
+    "&ctz=Europe/Warsaw&location=" + encodeURIComponent(t.place || "") + "&details=" + encodeURIComponent(info);
+  $("#ics").onclick = () => {
+    const x = s => String(s || "").replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
+    const dt = v => c.allDay ? ";VALUE=DATE:" + v : ";TZID=Europe/Warsaw:" + v;
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ESN UW Warsaw//Tickets//EN", "BEGIN:VEVENT",
+      "UID:" + t.serial + "@esnuw", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART" + dt(c.start), "DTEND" + dt(c.end), "SUMMARY:" + x(title), "LOCATION:" + x(t.place), "DESCRIPTION:" + x(info),
+      "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:" + x(title), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], {type: "text/calendar"}));
+    a.download = (t.event || "event").replace(/[^\w ]+/g, "").trim() + ".ics"; document.body.appendChild(a); a.click(); a.remove();
+  };
+}
+document.getElementById("pdfBtn").addEventListener("click", () => window.print());
+function render(t){
+  document.title = t.event + " · Your ticket · ESN UW Warsaw";
+  let flag = "";
+  if(!t.valid) flag = `<div class="flag bad">✕ This ticket is not valid (cancelled or not paid)</div>`;
+  else if(t.checkedIn) flag = `<div class="flag ok">✓ Checked in ${esc(t.checkedIn)}</div>`;
+  $("#out").innerHTML = flag + `
+  <div class="ticket">
+    <div class="main"><div class="pat"></div>
+      <div class="band"><i style="background:#55ABDE"></i><i style="background:#D03883"></i><i style="background:#8CBA58"></i><i style="background:#E0813D"></i></div>
+      <div class="row"><img class="logo" src="img/esn-uw-logo-white.webp" alt="ESN UW Warsaw"><div class="adm">ADMIT<br>ONE</div></div>
+      <div class="kick">ESN UW Warsaw presents</div>
+      <h2>${esc(t.event)}</h2>
+      <div class="info">
+        <div class="l"><div class="lab">Date</div><div class="val big">${esc(niceDate(t.date))}</div></div>
+        <div class="r"><div class="lab">Time</div><div class="val big">${esc(t.time || "–")}</div></div>
+        <div class="wide"><div class="lab">Venue</div><div class="val">${esc(t.place || "–")}</div></div>
+        <div class="l"><div class="lab">Ticket holder</div><div class="val">${esc((t.first + " " + t.last).trim())}</div></div>
+        <div class="r"><div class="lab">Ticket</div><div class="val">${esc(t.of)}</div></div>
+        <div class="l"><div class="lab">Price</div><div class="val">${esc(t.price)}${t.esncard ? " · ESNcard" : ""}</div></div>
+        <div class="r"><div class="lab">Payment</div><div class="val">${esc(t.payment || "–")}</div></div>
+      </div>
+    </div>
+    <div class="perf"></div>
+    <div class="stub">
+      <div class="top"><span>Entry ticket</span><span>No. ${esc(("000" + t.no).slice(-4))}</span></div>
+      <div class="qr">${qrSvg(location.href.split("#")[0] + "#" + token)}</div>
+      <div class="serial">${esc(t.serial)}</div>
+      <div class="holder">${esc((t.first + " " + t.last).trim())} · ${esc(t.event)}</div>
+      <div class="note">Valid for one entry only. Show this QR code at the door.<br>${t.esncard ? "Bring your ESNcard. " : ""}Issued by ESN UW Warsaw · Students Helping Students</div>
+      <div class="stripe"><i style="background:#55ABDE"></i><i style="background:#D03883"></i><i style="background:#8CBA58"></i><i style="background:#E0813D"></i></div>
+    </div>
+  </div>`;
+  $("#acts").style.display = "flex";
+  calendarButtons(t);
+  // a coordinator who is logged in on the staff page can check in straight from here
+  let staff = null;
+  try{ staff = JSON.parse(localStorage.getItem("esnuw-staff") || "null"); }catch(e){}
+  if(staff && staff.token && staff.exp > Date.now() && t.valid && (staff.roles || []).some(r => /admin|coordinator|door/i.test(r))){
+    $("#staff").style.display = "block";
+    $("#staffWho").textContent = "Logged in as staff (" + staff.name + ")";
+    $("#ciBtn").onclick = async () => {
+      $("#ciBtn").disabled = true; $("#ciBtn").textContent = "Checking…";
+      try{
+        const r = await (await fetch(SCRIPT_LINK, {method:"POST", body: JSON.stringify({type:"staff", action:"checkin", token: staff.token, t: token, force: true})})).json();
+        const cls = r.result === "valid" ? "ok" : r.result === "already" ? "warn" : "bad";
+        $("#staff").innerHTML = `<div class="flag ${cls}" style="margin:0">${r.result === "valid" ? "✓ Checked in. Welcome!" : esc(r.message || r.error || "Something went wrong")}</div>`;
+      }catch(e){ $("#ciBtn").disabled = false; $("#ciBtn").textContent = "✓ Check in"; alert("No internet, try again."); }
+    };
+  }
+}
+addEventListener("hashchange", () => location.reload());
+(async () => {
+  if(!/^[A-Z0-9-]{6,30}\.[A-Za-z0-9]{10,40}$/.test(token)) return fail("Ticket link incomplete", "Please open the ticket from the email we sent you.");
+  try{
+    const r = await (await fetch(SCRIPT_LINK, {method:"POST", body: JSON.stringify({type:"ticket", t: token})})).json();
+    if(!r.ok) return fail("Ticket not found", r.error || "Please open the ticket from the email we sent you.");
+    render(r.ticket);
+  }catch(e){ fail("No connection", "We couldn't load your ticket. Check your internet and refresh the page."); }
+})();
+</script>
+</body>
+</html>

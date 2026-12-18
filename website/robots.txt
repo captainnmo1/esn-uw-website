@@ -1,0 +1,6 @@
+# Search engines may read the public site.
+# (Staff, scanner and ticket pages already tell search engines to stay away.)
+User-agent: *
+Allow: /
+
+Sitemap: https://uw.esn.pl/sitemap.xml
